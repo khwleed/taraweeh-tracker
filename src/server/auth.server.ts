@@ -1,25 +1,14 @@
-import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto'
+import { createHash, randomBytes } from 'node:crypto'
 import { deleteCookie, getCookie, setCookie } from '@tanstack/react-start/server'
 import { db } from './db.server'
+import { hashPassword, verifyPassword } from './password.server'
+
+export { hashPassword, verifyPassword }
 
 const COOKIE = 'tt_session'
 const SESSION_DAYS = 60
 
 export type User = { id: number; email: string; name: string }
-
-export function hashPassword(password: string): string {
-  const salt = randomBytes(16)
-  const hash = scryptSync(password, salt, 64)
-  return `scrypt$${salt.toString('base64')}$${hash.toString('base64')}`
-}
-
-export function verifyPassword(password: string, stored: string): boolean {
-  const [scheme, saltB64, hashB64] = stored.split('$')
-  if (scheme !== 'scrypt') return false
-  const expected = Buffer.from(hashB64, 'base64')
-  const actual = scryptSync(password, Buffer.from(saltB64, 'base64'), expected.length)
-  return timingSafeEqual(actual, expected)
-}
 
 const sha256 = (s: string) => createHash('sha256').update(s).digest('hex')
 

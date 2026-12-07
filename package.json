@@ -8,7 +8,8 @@
     "start": "srvx --prod -s ../client dist/server/server.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "gen:quran-meta": "node scripts/gen-quran-meta.mjs"
+    "gen:quran-meta": "node scripts/gen-quran-meta.mjs",
+    "seed:demo": "tsx scripts/seed-demo.ts"
   },
   "dependencies": {
     "@tanstack/react-router": "^1.171.0",
@@ -31,6 +32,7 @@
     "quran-meta": "^7.0.0",
     "srvx": "^1.0.8",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"

@@ -23,6 +23,8 @@ npm run build
 npm start          # serves on port 3000 (set PORT to change)
 ```
 
+To try it with demo data (a masjid on night 15 of Ramadan, its imams and a follower), run `npm run seed:demo` before starting. It wipes the database and prints the demo logins (password `ramadan123` for all).
+
 Data is stored in SQLite at `data/taraweeh.db` (override with `DATABASE_PATH`). The schema is created automatically on first start.
 
 ```bash
