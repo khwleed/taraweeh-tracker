@@ -1,0 +1,9 @@
+node_modules
+dist
+.output
+.tanstack
+.nitro
+*.local
+.env
+data/*.db
+data/*.db-*
